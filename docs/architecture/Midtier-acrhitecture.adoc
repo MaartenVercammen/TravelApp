@@ -1,0 +1,8 @@
+= Midtier Architecture
+
+In this project I go for a Hexagon Architecture.
+
+What this means is we have the core domain logic in a separate folder (package).
+And the incoming and traffic (api, queue, ...) it will be in the adapter/in folder And outgoing traffic (Database, queue, http) it will be in adapter/out folder
+
+link:https://www.thoughtworks.com/insights/blog/architecture/hexagonal-architecture-explained-practical-example[info about it]

@@ -1,0 +1,69 @@
+= Mindstorms place
+
+Travel app:
+
+Main domain is travels:
+
+* You need to be able to create a travel plan
+* You need to be able to view a "to be" travel plan
+* You need to be able to view a "old" travel plan
+
+Next to it make it so you can also just create an activity on its own and invite friends And add billing to it.
+
+A travel should have:
+
+* A nice name
+* To where
+* Start and end date
+* Travel main picture?
+* Add Friends to travels => see <<friends>>
+* activities list => see <<activities>>
+* shopping list => see <<shopping>> list
+* splitwise for the travel => see <<bills>>
+* photo share part => see <<photos>>
+* message app => see <<message>> app
+
+MVP Create own travel plans Activities list Add friends
+
+== Friend [[friends]]
+
+Friends is a big part of the app.
+it should have a manageable list of users you can request to join a travel Maybe even later create groups of friends so we can invite a group of friends to travel easier?
+
+== Activities [[activities]]
+
+An activity exists of:
+
+* name
+* description
+* location
+* cost
+* participants
+* extra's
+
+== Shopping [[shopping]]
+
+Shopping should be:
+
+* name
+* price
+* amount
+* buyer
+* checkbox (linked to buyer?)
+
+== Bills [[bills]]
+
+Bills should be a combination of the activities and shopping and who paid what and list out who need to pay who, and you need to be able to add extra expenses not listed here.
+
+Also create an overview of your friends and the money they need to pay you or other way around based on all the groups/travels/activities
+
+== Photo's [[photos]]
+
+Photo's is a place where we can upload and share photo's First iteration use link to google photo's?
+Next own s3 bucket to share?
+
+== Messages [[message]]
+
+For message, I want to have a chat with the participants to be able to communicate First link to WhatsApp or Messenger chat.
+Can I auto create a chat and add users?
+Create own message app later?

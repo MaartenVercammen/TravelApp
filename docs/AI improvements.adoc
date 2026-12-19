@@ -1,0 +1,71 @@
+= AI Improvements
+
+== Overall impression
+
+This is a promising early product brainstorm.
+Its central value is clear: help friends plan a trip, organize activities, and eventually settle shared costs.
+The main opportunity is to narrow the first release so it delivers one complete group-trip workflow.
+
+== What is working
+
+* Travel is a natural central concept, and a trip name, destination, dates, people, and activities provide a useful starting point.
+* The ideas address real group-trip needs: coordinating plans, tracking expenses, and sharing information.
+* Photos and messaging are already considered as later iterations rather than assumed to be required immediately.
+
+== Pointers to strengthen the idea
+
+=== Define the primary user and problem
+
+Write a concise statement of who the product serves and what they can accomplish.
+For example: “A trip organizer can create an itinerary and invite companions, who can view and update the plan.” This gives you a practical way to decide what belongs in the first release.
+
+=== Make the MVP testable
+
+The current MVP names useful areas, but leaves important behaviors open.
+Define a small end-to-end flow, such as creating a trip with a destination and dates, adding an activity with a time and location, inviting someone, and letting them view the itinerary.
+
+=== Clarify permissions and invitations
+
+Decide whether invitees can edit the trip or only view it, whether they can add activities, and whether the organizer can remove people.
+Also consider what happens when someone declines an invitation or leaves, and how shared invitation links should work.
+
+=== Give activities more structure
+
+In addition to a name, description, location, and cost, consider date and time, timezone, address or map link, creator, and a status such as proposed, confirmed, or cancelled.
+Replace the vague “extra’s” field with notes or clearly defined custom fields.
+
+=== Keep adjacent features in scope deliberately
+
+Expense splitting is a substantial feature of its own.
+Before building it, decide how to handle currencies, unequal splits, partial payments, refunds, and rounding.
+It may fit better after the itinerary MVP unless expense tracking is the product’s main differentiator.
+
+Shopping lists and expenses have different purposes.
+Decide whether checking off a purchase creates an expense automatically, or whether the two features remain separate.
+
+For photos and messaging, start with a plain shared-album URL or a link to a WhatsApp or Messenger conversation if that meets the need.
+Automatic chat creation and user management depend on the external services and may not be available in the way you expect.
+
+=== Add basic non-functional expectations
+
+Consider privacy (who can see a trip), account and invitation flows, deletion, and what happens if an invitation link is shared.
+These decisions affect the product even before advanced features are added.
+
+== Suggested next step
+
+Rewrite the MVP around one user journey, then list a few acceptance criteria.
+For example:
+
+[quote]
+As the trip organizer, I can create a trip with a name, destination, and dates; add activities; and invite a companion who can view the itinerary.
+
+Once that flow is clear, move expenses, shopping, photos, and chat into a clearly labeled “Later” section and validate which feature users need next.
+
+== Editorial notes
+
+* Use consistent capitalization and punctuation.
+* Replace “old” with “past” or “completed.”
+* Clarify whether “to where” means a destination name, an address, or multiple stops.
+
+Overall, the idea has a coherent center.
+Focusing the first version on one complete group-trip workflow will make it easier to build and validate.

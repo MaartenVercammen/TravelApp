@@ -1,0 +1,5 @@
+=Architecture This app exists of 2 main components:
+The Frontend situated in the `TravelFE` folder The Midtier situated in the `TravelMT` folder
+
+Documentation like this can be found under `docs`
+
