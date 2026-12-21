@@ -8,8 +8,3 @@ variable "network" {
   description = "Network used"
   type        = string
 }
-
-variable "backend" {
-  description = "Backend to connect to"
-  type        = string
-}

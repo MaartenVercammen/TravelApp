@@ -1,5 +1,5 @@
 locals {
-  backend_context = "${path.module}/../TravelMT"
+  backend_context = "${path.module}/../../../TravelMT"
 }
 
 resource "docker_image" "backend" {
@@ -42,6 +42,4 @@ resource "docker_container" "backend" {
     name = var.network
     aliases = ["travel-api"]
   }
-
-  depends_on = [var.database]
 }

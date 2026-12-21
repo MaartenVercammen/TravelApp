@@ -1,5 +1,5 @@
 locals {
-  frontend_context = "${path.module}/../TravelFE"
+  frontend_context = "${path.module}/../../../TravelFE"
 }
 
 resource "docker_image" "frontend" {
@@ -34,6 +34,4 @@ resource "docker_container" "frontend" {
   networks_advanced {
     name = var.network
   }
-
-  depends_on = [var.backend]
 }

@@ -24,7 +24,7 @@ resource "docker_container" "postgres" {
   }
 
   networks_advanced {
-    name = docker_network.travel_app.name
+    name = var.network
   }
 
   healthcheck {

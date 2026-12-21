@@ -4,6 +4,11 @@ variable "postgres_database" {
   default     = "travelapp"
 }
 
+variable "network" {
+  description = "Docker network used by the database container."
+  type        = string
+}
+
 variable "postgres_user" {
   description = "PostgreSQL application user."
   type        = string

@@ -25,22 +25,25 @@ module "backend" {
   source = "../../modules/backend"
 
   network           = module.network.network
-  database          = module.database.db_container
   postgres_user     = local.user
   postgres_password = local.password
   postgres_database = local.database
+
+  depends_on = [module.database]
 }
 
 module "frontend" {
   source = "../../modules/frontend"
 
   network = module.network.network
-  backend = module.backend.backend
+
+  depends_on = [module.backend]
 }
 
 module "database" {
   source = "../../modules/database"
 
+  network = module.network.network
   postgres_user     = local.user
   postgres_password = local.password
   postgres_database = local.database

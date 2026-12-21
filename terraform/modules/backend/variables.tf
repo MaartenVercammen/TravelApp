@@ -1,16 +1,11 @@
 variable "backend_port" {
   description = "Host port used to access the Spring Boot API directly."
   type        = number
-  default     = 8080
+  default = 8081
 }
 
 variable "network" {
   description = "Network used"
-  type        = string
-}
-
-variable "database" {
-  description = "Database the backend connects to"
   type        = string
 }
 
