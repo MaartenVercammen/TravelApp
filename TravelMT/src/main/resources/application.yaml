@@ -1,3 +1,9 @@
 spring:
   application:
     name: TravelMT
+  mvc:
+    servlet:
+      path: /api
+  main:
+    banner-mode: off
+
