@@ -1,5 +1,3 @@
-provider "docker" {}
-
 terraform {
   required_version = ">= 1.5.0"
 
@@ -10,6 +8,7 @@ terraform {
     }
   }
 }
+provider "docker" {}
 
 locals {
   user     = "travel_user"
@@ -38,6 +37,14 @@ module "frontend" {
   network = module.network.network
 
   depends_on = [module.backend]
+}
+
+module "proxy" {
+  source = "../../modules/proxy"
+
+  network = module.network.network
+
+  depends_on = [module.frontend, module.backend]
 }
 
 module "database" {

@@ -1,3 +1,12 @@
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.0"
+    }
+  }
+}
+
 resource "docker_volume" "postgres_data" {
   name = "travel-postgres-data"
 }
