@@ -1,12 +1,12 @@
 package dev.emvee.travelmt.core.domain.travel.model;
 
-import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
-@Builder
 @Data
+@NoArgsConstructor
 public class Travel {
 
     private String id;

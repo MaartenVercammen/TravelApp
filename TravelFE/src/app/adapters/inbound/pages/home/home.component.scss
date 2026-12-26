@@ -3,105 +3,8 @@
   min-height: 100vh;
 }
 
-.page-shell {
-  width: min(100% - 64px, 1184px);
-  margin: 0 auto;
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  height: 82px;
-  border-bottom: 1px solid #e8ebe5;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: #254c3c;
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: -1.2px;
-  text-decoration: none;
-}
-
-.brand-mark {
-  display: grid;
-  width: 31px;
-  height: 31px;
-  place-items: center;
-  color: #4a755d;
-
-  svg {
-    width: 26px;
-    height: 26px;
-  }
-}
-
-.brand-period,
 .heading-period {
   color: #ca8060;
-}
-
-.main-nav {
-  display: flex;
-  align-self: stretch;
-  align-items: center;
-  margin-left: 84px;
-}
-
-.nav-link {
-  position: relative;
-  display: grid;
-  height: 100%;
-  align-items: center;
-  color: #718078;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.nav-link--active {
-  color: #2f5945;
-
-  &::after {
-    position: absolute;
-    right: 0;
-    bottom: -1px;
-    left: 0;
-    height: 2px;
-    background: #548065;
-    content: '';
-  }
-}
-
-.profile-chip {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-  color: #53645b;
-  font-size: 12px;
-  font-weight: 600;
-
-  svg {
-    width: 14px;
-    height: 14px;
-    color: #89978e;
-  }
-}
-
-.profile-avatar {
-  display: grid;
-  width: 32px;
-  height: 32px;
-  place-items: center;
-  border-radius: 50%;
-  background: #e8eee6;
-  color: #466950;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 15px;
 }
 
 .main-content {
@@ -260,6 +163,12 @@
   letter-spacing: -.5px;
 }
 
+.collection-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .search-box {
   display: flex;
   width: min(100%, 260px);
@@ -390,6 +299,10 @@
   }
 }
 
+.state-panel .add-travel-button {
+  margin-top: 17px;
+}
+
 .loading-spinner {
   width: 24px;
   height: 24px;
@@ -500,18 +413,6 @@
 }
 
 @media (max-width: 560px) {
-  .page-shell {
-    width: min(100% - 32px, 1184px);
-  }
-
-  .topbar {
-    height: 68px;
-  }
-
-  .main-nav {
-    margin-left: 28px;
-  }
-
   .profile-label,
   .profile-chip > svg {
     display: none;
@@ -591,8 +492,14 @@
     gap: 15px;
   }
 
-  .search-box {
+  .collection-actions {
     width: 100%;
+    align-items: stretch;
+  }
+
+  .search-box {
+    width: auto;
+    flex: 1;
   }
 
   .trip-toolbar {

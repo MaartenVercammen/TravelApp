@@ -53,15 +53,18 @@
           <p class="eyebrow eyebrow--small">THE COLLECTION</p>
           <h2 id="trips-title">Your travels<span class="heading-period">.</span></h2>
         </div>
-        <label class="search-box">
-          <svg aria-hidden="true" fill="none" viewBox="0 0 20 20">
-            <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5"/>
-            <path d="m13.2 13.2 4 4" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/>
-          </svg>
-          <span class="visually-hidden">Search your travels</span>
-          <input (input)="setSearchQuery($event)" [value]="searchQuery()" placeholder="Search destinations"
-                 type="search">
-        </label>
+        <div class="collection-actions">
+          <label class="search-box">
+            <svg aria-hidden="true" fill="none" viewBox="0 0 20 20">
+              <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="m13.2 13.2 4 4" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/>
+            </svg>
+            <span class="visually-hidden">Search your travels</span>
+            <input (input)="setSearchQuery($event)" [value]="searchQuery()" placeholder="Search destinations"
+                   type="search">
+          </label>
+          <a class="add-travel-button" routerLink="/travels/new"><span aria-hidden="true">+</span> Plan a trip</a>
+        </div>
       </div>
 
       <div class="trip-toolbar">
@@ -105,6 +108,8 @@
           <p class="eyebrow eyebrow--small">A BLANK PASSPORT</p>
           <h3>Your next story starts here.</h3>
           <p>Your saved travels will find a home here. Once you add a trip, this is where the memories gather.</p>
+          <a class="add-travel-button" routerLink="/travels/new"><span aria-hidden="true">+</span> Add your first
+            trip</a>
         </div>
       } @else {
         <div class="state-panel state-panel--empty">

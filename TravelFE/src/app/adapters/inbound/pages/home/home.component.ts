@@ -3,13 +3,14 @@ import {GetTravels} from '../../../../application/ports/inbound/get-travels';
 import {Travel} from '../../../../domain/travel/travel';
 import {getTravelStatus, TravelStatus} from '../../../../domain/travel/get-travel-status';
 import {TravelCardComponent} from './components/travel-card.component';
+import {RouterLink} from '@angular/router';
 
 type TravelFilter = 'all' | 'upcoming' | 'past';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [TravelCardComponent],
+  imports: [TravelCardComponent, RouterLink],
   styleUrl: './home.component.scss',
   templateUrl: './home.component.html'
 })

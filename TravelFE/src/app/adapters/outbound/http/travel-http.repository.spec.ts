@@ -1,7 +1,7 @@
 import {provideHttpClient} from '@angular/common/http';
 import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
 import {TestBed} from '@angular/core/testing';
-import {Travel} from '../../../domain/travel/travel';
+import {NewTravel, Travel} from '../../../domain/travel/travel';
 import {TravelHttpRepository} from './travel-http.repository';
 
 describe('TravelHttpRepository', () => {
@@ -34,5 +34,24 @@ describe('TravelHttpRepository', () => {
     request.flush(travels);
 
     await expect(result).resolves.toEqual(travels);
+  });
+
+  it('creates a travel through the TravelMT API', async () => {
+    const travel: NewTravel = {
+      name: 'A week in Kyoto',
+      description: null,
+      location: 'Kyoto, Japan',
+      startDate: null,
+      endDate: null
+    };
+    const createdTravel: Travel = {...travel, id: 'travel-2'};
+
+    const result = repository.create(travel);
+    const request = httpTestingController.expectOne('/api/travels');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual(travel);
+    request.flush(createdTravel);
+
+    await expect(result).resolves.toEqual(createdTravel);
   });
 });

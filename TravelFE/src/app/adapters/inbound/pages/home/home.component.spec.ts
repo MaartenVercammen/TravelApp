@@ -1,4 +1,5 @@
 import {TestBed} from '@angular/core/testing';
+import {provideRouter} from '@angular/router';
 import {GetTravels} from '../../../../application/ports/inbound/get-travels';
 import {Travel} from '../../../../domain/travel/travel';
 import {HomeComponent} from './home.component';
@@ -26,7 +27,10 @@ describe('HomeComponent', () => {
     execute = vi.fn().mockResolvedValue([kyotoTrip, lisbonTrip]);
     await TestBed.configureTestingModule({
       imports: [HomeComponent],
-      providers: [{provide: GetTravels, useValue: {execute}}]
+      providers: [
+        {provide: GetTravels, useValue: {execute}},
+        provideRouter([])
+      ]
     }).compileComponents();
   });
 

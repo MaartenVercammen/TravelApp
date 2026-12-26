@@ -6,3 +6,5 @@ export interface Travel {
   startDate: string | null;
   endDate: string | null;
 }
+
+export type NewTravel = Omit<Travel, 'id'>;
