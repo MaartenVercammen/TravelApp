@@ -1,0 +1,38 @@
+import {provideHttpClient} from '@angular/common/http';
+import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
+import {TestBed} from '@angular/core/testing';
+import {Travel} from '../../../domain/travel/travel';
+import {TravelHttpRepository} from './travel-http.repository';
+
+describe('TravelHttpRepository', () => {
+  let repository: TravelHttpRepository;
+  let httpTestingController: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()]
+    });
+    repository = TestBed.inject(TravelHttpRepository);
+    httpTestingController = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => httpTestingController.verify());
+
+  it('loads travels from the TravelMT API', async () => {
+    const travels: Travel[] = [{
+      id: 'travel-1',
+      name: 'Coastal weekend',
+      description: 'A few quiet days.',
+      location: 'Amalfi Coast',
+      startDate: '2027-05-04',
+      endDate: '2027-05-09'
+    }];
+
+    const result = repository.findAll();
+    const request = httpTestingController.expectOne('/api/travels');
+    expect(request.request.method).toBe('GET');
+    request.flush(travels);
+
+    await expect(result).resolves.toEqual(travels);
+  });
+});
