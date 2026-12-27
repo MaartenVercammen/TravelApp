@@ -1,0 +1,197 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-test:
+    name: Frontend tests
+    runs-on: ubuntu-latest
+    outputs:
+      coverage: ${{ steps.coverage.outputs.coverage }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: TravelFE/.node-version
+          cache: yarn
+          cache-dependency-path: TravelFE/yarn.lock
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        working-directory: TravelFE
+        run: yarn install --frozen-lockfile
+
+      - name: Run frontend tests
+        working-directory: TravelFE
+        run: yarn test --watch=false --coverage --coverage-reporters=json-summary
+
+      - name: Capture frontend coverage
+        id: coverage
+        if: always()
+        working-directory: TravelFE
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const summaryPath = 'coverage/TravelFE/coverage-summary.json';
+          let coverage = 'Unavailable';
+
+          if (fs.existsSync(summaryPath)) {
+            const lines = JSON.parse(fs.readFileSync(summaryPath, 'utf8')).total?.lines;
+            if (lines && Number.isFinite(lines.covered) && Number.isFinite(lines.total)) {
+              const percent = lines.total === 0 ? 0 : (lines.covered / lines.total) * 100;
+              coverage = `${lines.covered}/${lines.total} (${percent.toFixed(2)}%)`;
+            }
+          }
+
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `coverage=${coverage}\n`);
+          NODE
+
+  backend-test:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    outputs:
+      coverage: ${{ steps.coverage.outputs.coverage }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: TravelMT/pom.xml
+
+      - name: Run backend tests
+        working-directory: TravelMT
+        run: ./mvnw --batch-mode test
+
+      - name: Generate backend coverage report
+        if: always()
+        working-directory: TravelMT
+        run: ./mvnw --batch-mode jacoco:report
+
+      - name: Capture backend coverage
+        id: coverage
+        if: always()
+        working-directory: TravelMT
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const reportPath = 'target/site/jacoco/jacoco.xml';
+          let coverage = 'Unavailable';
+
+          if (fs.existsSync(reportPath)) {
+            const xml = fs.readFileSync(reportPath, 'utf8');
+            const counters = [...xml.matchAll(/<counter type="LINE" missed="(\d+)" covered="(\d+)"\/>/g)];
+            const totals = counters.at(-1);
+            if (totals) {
+              const missed = Number(totals[1]);
+              const covered = Number(totals[2]);
+              const total = missed + covered;
+              const percent = total === 0 ? 0 : (covered / total) * 100;
+              coverage = `${covered}/${total} (${percent.toFixed(2)}%)`;
+            }
+          }
+
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `coverage=${coverage}\n`);
+          NODE
+
+  coverage-comment:
+    name: Comment coverage on pull request
+    needs: [ frontend-test, backend-test ]
+    if: ${{ always() && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Create or update coverage comment
+        uses: actions/github-script@v7
+        env:
+          FRONTEND_COVERAGE: ${{ needs.frontend-test.outputs.coverage }}
+          FRONTEND_RESULT: ${{ needs.frontend-test.result }}
+          BACKEND_COVERAGE: ${{ needs.backend-test.outputs.coverage }}
+          BACKEND_RESULT: ${{ needs.backend-test.result }}
+        with:
+          script: |
+            const marker = '<!-- unit-test-coverage -->';
+            const body = [
+              marker,
+              '### Unit test coverage',
+              '',
+              '| Suite | Result | Line coverage |',
+              '| --- | --- | ---: |',
+              `| Frontend | ${process.env.FRONTEND_RESULT} | ${process.env.FRONTEND_COVERAGE || 'Unavailable'} |`,
+              `| Backend | ${process.env.BACKEND_RESULT} | ${process.env.BACKEND_COVERAGE || 'Unavailable'} |`,
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+            });
+            const existing = comments.find(comment =>
+              comment.user.type === 'Bot' && comment.body?.includes(marker)
+            );
+
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+  docker-build-fe:
+    name: Build Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build frontend image
+        run: docker build --tag travel-frontend:ci ./TravelFE
+
+  docker-build-mt:
+    name: Build Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build backend image
+        run: docker build --tag travel-backend:ci ./TravelMT
+
+  terraform-validate:
+    name: Validate Terraform
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.5.7
+
+      - name: Check Terraform formatting
+        working-directory: terraform
+        run: terraform fmt -check -recursive
+
+      - name: Initialize Terraform
+        working-directory: terraform/account/dev
+        run: terraform init -backend=false -input=false
+
+      - name: Validate Terraform
+        working-directory: terraform/account/dev
+        run: terraform validate
