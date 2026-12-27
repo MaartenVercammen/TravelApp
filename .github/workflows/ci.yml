@@ -76,12 +76,12 @@ jobs:
 
       - name: Run backend tests
         working-directory: TravelMT
-        run: ./mvnw --batch-mode test
+        run: bash ./mvnw --batch-mode test
 
       - name: Generate backend coverage report
         if: always() && steps.checkout.outcome == 'success'
         working-directory: TravelMT
-        run: ./mvnw --batch-mode jacoco:report
+        run: bash ./mvnw --batch-mode jacoco:report
 
       - name: Capture backend coverage
         id: coverage
