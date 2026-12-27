@@ -51,6 +51,7 @@ module "database" {
   source = "../../modules/database"
 
   network = module.network.network
+
   postgres_user     = local.user
   postgres_password = local.password
   postgres_database = local.database
