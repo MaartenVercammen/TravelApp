@@ -1,26 +1,18 @@
-import {TestBed} from '@angular/core/testing';
-import {provideRouter} from '@angular/router';
-import {App} from './app';
+import {AddTravelComponent} from './adapters/inbound/pages/add-travel/add-travel.component';
+import {HomeComponent} from './adapters/inbound/pages/home/home.component';
+import {routes} from './app.routes';
 
-describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-      providers: [provideRouter([])]
-    })
-      .compileComponents();
+describe('application routes', () => {
+  it('routes the root path to the travel list', () => {
+    expect(routes.find(route => route.path === '')?.component).toBe(HomeComponent);
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  it('routes new and existing travel paths to the travel form', () => {
+    expect(routes.find(route => route.path === 'travels/new')?.component).toBe(AddTravelComponent);
+    expect(routes.find(route => route.path === 'travels/:id/edit')?.component).toBe(AddTravelComponent);
   });
 
-  it('should render the router outlet', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('router-outlet')).toBeTruthy();
+  it('redirects unknown paths to the root path', () => {
+    expect(routes.find(route => route.path === '**')?.redirectTo).toBe('');
   });
 });
