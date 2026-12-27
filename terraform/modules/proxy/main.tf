@@ -17,7 +17,7 @@ resource "docker_container" "nginx" {
   name  = "travel-proxy"
 
   volumes {
-    host_path = abspath("${path.module}/config/nginx.conf")
+    host_path      = abspath("${path.module}/config/nginx.conf")
     container_path = "/etc/nginx/nginx.conf"
     read_only      = true
   }

@@ -5,5 +5,6 @@ import {AddTravelComponent} from './adapters/inbound/pages/add-travel/add-travel
 export const routes: Routes = [
   {path: '', component: HomeComponent},
   {path: 'travels/new', component: AddTravelComponent},
+  {path: 'travels/:id/edit', component: AddTravelComponent},
   {path: '**', redirectTo: ''}
 ];

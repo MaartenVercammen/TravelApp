@@ -88,6 +88,16 @@
   box-shadow: 0 14px 40px rgb(46 67 52 / 5%);
 }
 
+.travel-load-state {
+  color: #718077;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.travel-load-state .form-error {
+  margin: 0 0 14px;
+}
+
 .form-heading {
   display: flex;
   align-items: flex-start;
