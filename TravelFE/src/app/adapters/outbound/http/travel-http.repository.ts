@@ -14,7 +14,15 @@ export class TravelHttpRepository extends TravelRepository {
     return firstValueFrom(this.http.get<Travel[]>('/api/travels'));
   }
 
+  findById(id: string): Promise<Travel> {
+    return firstValueFrom(this.http.get<Travel>(`/api/travels/${encodeURIComponent(id)}`));
+  }
+
   create(travel: NewTravel): Promise<Travel> {
     return firstValueFrom(this.http.post<Travel>('/api/travels', travel));
+  }
+
+  update(travel: Travel): Promise<void> {
+    return firstValueFrom(this.http.put<void>('/api/travels', travel)).then(() => undefined);
   }
 }

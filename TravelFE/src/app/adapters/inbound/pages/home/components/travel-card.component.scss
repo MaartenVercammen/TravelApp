@@ -160,6 +160,21 @@
   }
 }
 
+.edit-travel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: #52755b;
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: #345b44;
+  }
+}
+
 @media (max-width: 560px) {
   .trip-cover {
     height: 155px;

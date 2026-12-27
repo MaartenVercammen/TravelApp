@@ -36,7 +36,7 @@ public class TravelsService implements TravelsUseCases {
 
     @Override
     public void updateTravel(Travel travel) {
-        if (this.travelPersistencePort.findById(travel.getId()).isPresent()) {
+        if (this.travelPersistencePort.findById(travel.getId()).isEmpty()) {
             throw new NoSuchElementException();
         }
         this.travelPersistencePort.save(travel);

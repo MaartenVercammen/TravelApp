@@ -22,5 +22,7 @@
       </span>
       <span class="trip-location"><span></span>{{ travel().location || 'Destination pending' }}</span>
     </div>
+    <a [routerLink]="['/travels', travel().id, 'edit']" class="edit-travel-link">Edit travel <span
+      aria-hidden="true">→</span></a>
   </div>
 </article>

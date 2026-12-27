@@ -36,6 +36,24 @@ describe('TravelHttpRepository', () => {
     await expect(result).resolves.toEqual(travels);
   });
 
+  it('loads a travel by ID from the TravelMT API', async () => {
+    const travel: Travel = {
+      id: 'travel-1',
+      name: 'Coastal weekend',
+      description: 'A few quiet days.',
+      location: 'Amalfi Coast',
+      startDate: '2027-05-04',
+      endDate: '2027-05-09'
+    };
+
+    const result = repository.findById(travel.id);
+    const request = httpTestingController.expectOne('/api/travels/travel-1');
+    expect(request.request.method).toBe('GET');
+    request.flush(travel);
+
+    await expect(result).resolves.toEqual(travel);
+  });
+
   it('creates a travel through the TravelMT API', async () => {
     const travel: NewTravel = {
       name: 'A week in Kyoto',
@@ -53,5 +71,24 @@ describe('TravelHttpRepository', () => {
     request.flush(createdTravel);
 
     await expect(result).resolves.toEqual(createdTravel);
+  });
+
+  it('updates a travel through the TravelMT API', async () => {
+    const travel: Travel = {
+      id: 'travel-1',
+      name: 'Updated coastal weekend',
+      description: 'A few quiet days.',
+      location: 'Amalfi Coast',
+      startDate: '2027-05-04',
+      endDate: '2027-05-09'
+    };
+
+    const result = repository.update(travel);
+    const request = httpTestingController.expectOne('/api/travels');
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.body).toEqual(travel);
+    request.flush(null);
+
+    await expect(result).resolves.toBeUndefined();
   });
 });

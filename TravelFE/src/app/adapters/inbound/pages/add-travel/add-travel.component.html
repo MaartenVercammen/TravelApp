@@ -29,60 +29,82 @@
 
     <section aria-labelledby="form-title" class="form-layout">
       <div class="form-intro">
-        <p class="eyebrow"><span></span>A NEW CHAPTER</p>
-        <h1 id="form-title">Every journey<br><em>begins somewhere.</em></h1>
-        <p class="intro-description">Save the places you’re dreaming of, or gather the details of a trip you’ll always
-          remember.</p>
+        @if (travelId()) {
+          <p class="eyebrow"><span></span>EDIT YOUR JOURNEY</p>
+          <h1 id="form-title">Keep your story<br><em>up to date.</em></h1>
+          <p class="intro-description">Make changes to the details of this journey and keep your travel journal
+            current.</p>
+        } @else {
+          <p class="eyebrow"><span></span>A NEW CHAPTER</p>
+          <h1 id="form-title">Every journey<br><em>begins somewhere.</em></h1>
+          <p class="intro-description">Save the places you’re dreaming of, or gather the details of a trip you’ll always
+            remember.</p>
+        }
       </div>
 
-      <form (submit)="submitTravel($event)" aria-label="New travel plan" class="travel-form">
-        <div class="form-heading">
-          <span class="form-step">✳</span>
-          <div>
-            <h2>Plan your travel</h2>
-            <p>Start with the details you know. You can fill in the rest later.</p>
+      @if (loadingTravel()) {
+        <div aria-live="polite" class="travel-form travel-load-state" role="status">Loading travel plan…</div>
+      } @else if (travelLoadError()) {
+        <div class="travel-form travel-load-state" role="alert">
+          <p class="form-error">{{ errorMessage() }}</p>
+          <div class="form-actions">
+            <a class="cancel-link" routerLink="/">Back to my travels</a>
+            <button (click)="retryLoadTravel()" class="submit-button" type="button">Try again</button>
           </div>
         </div>
+      } @else {
+        <form (submit)="submitTravel($event)" aria-label="Travel plan details" class="travel-form">
+          <div class="form-heading">
+            <span class="form-step">✳</span>
+            <div>
+              <h2>{{ travelId() ? 'Edit your travel' : 'Plan your travel' }}</h2>
+              <p>{{ travelId() ? 'Update the details of this journey.' : 'Start with the details you know. You can fill in the rest later.' }}</p>
+            </div>
+          </div>
 
-        <label class="field">
-          <span>Trip name <span aria-hidden="true" class="required-mark">*</span></span>
-          <input autocomplete="off" maxlength="100" name="name" placeholder="e.g. Summer in Sicily" required>
-        </label>
-
-        <label class="field">
-          <span>Destination <span aria-hidden="true" class="required-mark">*</span></span>
-          <input autocomplete="off" maxlength="150" name="location" placeholder="e.g. Palermo, Italy" required>
-        </label>
-
-        <label class="field">
-          <span>A note for this journey <span class="optional-label">OPTIONAL</span></span>
-          <textarea maxlength="1000" name="description" placeholder="What are you looking forward to?"
-                    rows="3"></textarea>
-        </label>
-
-        <div class="date-fields">
           <label class="field">
-            <span>Departure <span class="optional-label">OPTIONAL</span></span>
-            <input (input)="updateStartDate($event)" name="startDate" type="date">
+            <span>Trip name <span aria-hidden="true" class="required-mark">*</span></span>
+            <input [value]="name()" autocomplete="off" maxlength="100" name="name" placeholder="e.g. Summer in Sicily"
+                   required>
           </label>
+
           <label class="field">
-            <span>Return <span class="optional-label">OPTIONAL</span></span>
-            <input [attr.min]="startDate() || null" name="endDate" type="date">
+            <span>Destination <span aria-hidden="true" class="required-mark">*</span></span>
+            <input [value]="location()" autocomplete="off" maxlength="150" name="location"
+                   placeholder="e.g. Palermo, Italy" required>
           </label>
-        </div>
 
-        @if (errorMessage()) {
-          <p aria-live="assertive" class="form-error" role="alert">{{ errorMessage() }}</p>
-        }
+          <label class="field">
+            <span>A note for this journey <span class="optional-label">OPTIONAL</span></span>
+            <textarea [value]="description()" maxlength="1000" name="description"
+                      placeholder="What are you looking forward to?"
+                      rows="3"></textarea>
+          </label>
 
-        <div class="form-actions">
-          <a class="cancel-link" routerLink="/">Cancel</a>
-          <button [disabled]="saving()" class="submit-button" type="submit">
-            {{ saving() ? 'Saving…' : 'Save travel plan' }}
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </form>
+          <div class="date-fields">
+            <label class="field">
+              <span>Departure <span class="optional-label">OPTIONAL</span></span>
+              <input (input)="updateStartDate($event)" [value]="startDate()" name="startDate" type="date">
+            </label>
+            <label class="field">
+              <span>Return <span class="optional-label">OPTIONAL</span></span>
+              <input [attr.min]="startDate() || null" [value]="endDate()" name="endDate" type="date">
+            </label>
+          </div>
+
+          @if (errorMessage()) {
+            <p aria-live="assertive" class="form-error" role="alert">{{ errorMessage() }}</p>
+          }
+
+          <div class="form-actions">
+            <a class="cancel-link" routerLink="/">Cancel</a>
+            <button [disabled]="saving()" class="submit-button" type="submit">
+              {{ saving() ? 'Saving…' : travelId() ? 'Update travel plan' : 'Save travel plan' }}
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      }
     </section>
 
     <footer class="page-footer">
