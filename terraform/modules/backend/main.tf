@@ -49,6 +49,7 @@ resource "docker_container" "backend" {
 
   networks_advanced {
     name = var.network
+
     aliases = ["travel-api"]
   }
 }
