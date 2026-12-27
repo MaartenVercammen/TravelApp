@@ -1,6 +1,7 @@
 variable "backend_port" {
   description = "Host port used to access the Spring Boot API directly."
   type        = number
+
   default = 8081
 }
 
