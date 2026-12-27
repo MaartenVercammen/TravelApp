@@ -1,6 +1,7 @@
 package dev.emvee.travelmt.adapter.out.postgres.persistence;
 
 import dev.emvee.travelmt.core.domain.travel.model.Travel;
+import dev.emvee.travelmt.testutil.TravelTestUtil;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 
@@ -16,15 +17,15 @@ class TravelMapperTest {
 
     @Test
     void mapsBetweenDomainAndEntity() {
-        var travel = new Travel();
-        travel.setId("travel-id");
-        travel.setName("Trip");
-        travel.setDescription("A trip");
-        travel.setLocation("Paris");
-        travel.setStartDate(LocalDate.of(2026, 5, 1));
-        travel.setEndDate(LocalDate.of(2026, 5, 7));
+        Travel travel = TravelTestUtil.travel()
+                .id("travel-id")
+                .name("Trip")
+                .description("A trip")
+                .startDate(LocalDate.of(2026, 5, 1))
+                .endDate(LocalDate.of(2026, 5, 7))
+                .build();
 
-        var entity = travelMapper.mapDomainToDb(travel);
+        TravelEntity entity = travelMapper.mapDomainToDb(travel);
 
         assertEquals("travel-id", entity.getId());
         assertEquals(travel, travelMapper.mapDbToDomain(entity));
@@ -32,7 +33,7 @@ class TravelMapperTest {
 
     @Test
     void generatesIdWhenDomainTravelHasNoId() {
-        var entity = travelMapper.mapDomainToDb(new Travel());
+        TravelEntity entity = travelMapper.mapDomainToDb(TravelTestUtil.travel().id(null).build());
 
         assertDoesNotThrow(() -> UUID.fromString(entity.getId()));
     }
