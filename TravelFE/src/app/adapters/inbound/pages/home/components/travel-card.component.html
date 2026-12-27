@@ -1,0 +1,26 @@
+<article class="trip-card">
+  <div [class]="'trip-cover trip-cover--' + (index() % 3)" class="trip-cover">
+    <span class="cover-caption">{{ travel().location || 'Somewhere lovely' }}</span>
+    <span [class.trip-status--completed]="status() === 'completed'" [class.trip-status--ongoing]="status() === 'ongoing'"
+          [class.trip-status--planned]="status() === 'planned'"
+          class="trip-status">
+      {{ status() === 'planned' ? 'Coming up' : status() === 'ongoing' ? 'On the go' : 'Explored' }}
+    </span>
+    <svg aria-hidden="true" class="cover-spark" fill="none" viewBox="0 0 32 32">
+      <path d="M16 2.5 19 13l10.5 3-10.5 3L16 29.5 13 19 2.5 16 13 13 16 2.5Z" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="trip-card-body">
+    <h3>{{ travel().name || 'Untitled journey' }}</h3>
+    <p class="trip-description">{{ travel().description || 'A new chapter in your travel story.' }}</p>
+    <div class="trip-card-footer">
+      <span class="trip-date">
+        <svg aria-hidden="true" fill="none" viewBox="0 0 18 18"><rect height="11" rx="2" stroke="currentColor" stroke-width="1.4" width="13"
+                                                                      x="2.5" y="4"/><path
+          d="M5.5 2.5v3M12.5 2.5v3M2.5 7h13" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"/></svg>
+        {{ dateRange() }}
+      </span>
+      <span class="trip-location"><span></span>{{ travel().location || 'Destination pending' }}</span>
+    </div>
+  </div>
+</article>

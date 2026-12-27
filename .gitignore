@@ -13,7 +13,7 @@ hs_err_pid*
 replay_pid*
 .idea
 *.iml
-out
+/out/
 gen
 logs
 npm-debug.log*
